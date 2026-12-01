@@ -14,7 +14,9 @@ WaveLockProofs.RCACounterexamples: 29 theorems, 6 definitions, 0 types, 0 derive
 WaveLockProofs.RCAConformance: 25 theorems, 25 definitions, 0 types, 0 derived instances, 0 auxiliary (50 constants, all axiom-checked)
 WaveLockProofs.ByteExactRefinement: 43 theorems, 32 definitions, 0 types, 0 derived instances, 85 auxiliary (160 constants, all axiom-checked)
 WaveLockProofs.ReachableBinding: 36 theorems, 14 definitions, 2 types, 0 derived instances, 47 auxiliary (99 constants, all axiom-checked)
-total: 481 theorems, 572 definitions, 45 types, 50 derived instances, 1871 auxiliary
+WaveLockProofs.OTSHybridReduction: 13 theorems, 33 definitions, 2 types, 0 derived instances, 40 auxiliary (88 constants, all axiom-checked)
+WaveLockProofs.AsymptoticSecurity: 15 theorems, 16 definitions, 2 types, 0 derived instances, 29 auxiliary (62 constants, all axiom-checked)
+total: 509 theorems, 621 definitions, 49 types, 50 derived instances, 1940 auxiliary
 root [CC-Core-v1-B: byte-exact digest refines the algebraic model] WaveLockProofs.ByteExact.ccHash_refines: [propext,
  Classical.choice,
  Quot.sound]
@@ -66,6 +68,30 @@ root [binding: sufficient condition (step injectivity)] WaveLockProofs.Reachable
 root [binding: digest collisions exist by counting] WaveLockProofs.Reachable.digest_collisions_exist: [propext,
  Classical.choice,
  Quot.sound]
+root [OTS: real to ideal (joint leakage)] WaveLockProofs.OTSHybrid.real_le_ideal: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS: simulation of the unrevealed half] WaveLockProofs.OTSHybrid.sim: [propext, Quot.sound]
+root [OTS: uniform independent challenge] WaveLockProofs.OTSHybrid.tagged_count: [propext, Quot.sound, Classical.choice]
+root [OTS: tag guessing costs 2n] WaveLockProofs.OTSHybrid.sum_unopened_le: [propext, Quot.sound, Classical.choice]
+root [OTS: one-time reduction] WaveLockProofs.OTSHybrid.ots_reduction: [propext, Quot.sound, Classical.choice]
+root [OTS: marginal pseudorandomness insufficient] WaveLockProofs.OTSHybrid.marginal_insufficient: [propext,
+ Quot.sound,
+ Classical.choice]
+root [asymptotic: negligible closed under sums] WaveLockProofs.AsymptoticSecurity.Negligible.add: [propext,
+ Classical.choice,
+ Quot.sound]
+root [asymptotic: negligible times polynomial] WaveLockProofs.AsymptoticSecurity.Negligible.mul_poly: [propext,
+ Classical.choice,
+ Quot.sound]
+root [asymptotic: reduction overhead stays polynomial] WaveLockProofs.AsymptoticSecurity.ReductionOverhead.poly: [propext,
+ Quot.sound]
+root [asymptotic: OTS forger advantage negligible] WaveLockProofs.AsymptoticSecurity.ots_negligible: [propext,
+ Quot.sound,
+ Classical.choice]
+root [worst case does not give average case] WaveLockProofs.AsymptoticSecurity.worst_case_not_average: [propext,
+ Quot.sound,
+ Classical.choice]
 root [signer: single use of key id and signing material] WaveLockProofs.OTSSigner.signer_single_use: [propext,
  Quot.sound]
 root [signer: secret values (given an injective derivation)] WaveLockProofs.OTSSigner.signer_values_distinct: [propext,
@@ -144,6 +170,6 @@ root [case 10: failed write not acknowledged] WaveLockProofs.RCA.ce10_failed_wri
  Quot.sound]
 root [case 11: false positive] WaveLockProofs.RCA.ce11_false_positive_blocks_safe_action: [propext, Quot.sound]
 root [case 12: false negative] WaveLockProofs.RCA.ce12_false_negative_permits_unsafe_action: [propext, Quot.sound]
-audited theorem roots: 72; approved axioms: [propext,
+audited theorem roots: 83; approved axioms: [propext,
  Classical.choice,
  Quot.sound]; unexpected axioms and failed declarations: []

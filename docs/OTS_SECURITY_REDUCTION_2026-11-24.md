@@ -115,3 +115,20 @@ verification artifact.
 ## Hosted verification receipt (2026-11-24)
 
 Lean source commit `3c096218155356389ab76777cec138a1a453d183`; GitHub Actions run [45445082370](https://github.com/rickyjreyes/Wavelock/actions/runs/45445082370), job 138626512055. Full library build: 7243 jobs, success. Targeted reduction build: 7222 jobs, success. Historical strict audit: no unexpected axioms or failed declarations. New reduction audit: 8 constants, all passed; all four theorem roots use only `propext`, `Quot.sound`, `Classical.choice`. Core/container CI also passed. This verifies the event and count theorems, not the unmechanized hybrid, SHAKE security or Python correspondence. Keep #52 open and await maintainer authorization before merge.
+
+## Mechanized steps (1 December 2026)
+
+The text above is preserved. `lean/WaveLockProofs/OTSHybridReduction.lean` now mechanizes the hybrid and simulation steps over finite uniform coin spaces, and `AsymptoticSecurity.lean` the asymptotic statement:
+
+| Step | Lean |
+|---|---|
+| Real to ideal table, leakage kept: `Adv_real ≤ Adv_ideal + Adv_joint(distOf A)` | `OTSHybrid.real_le_ideal` |
+| Event cover (unchanged) | `OTSSecurityReduction.finite_forgery_count` |
+| Inverter embeds the challenge, aborts on the embedded half, returns the forged opening; wins whenever the ideal experiment opens the unrevealed half | `OTSHybrid.invOf`, `sim`, `unopened_count_le` |
+| The challenge is uniform and independent of the inverter's coins (table split at the slot) | `OTSHybrid.splitAt`, `tagged_count` |
+| Uniform tag guess: factor `2n` | `OTSHybrid.sum_unopened_le` |
+| `Adv_real ≤ Adv_joint(distOf A) + Adv_coll(collOf A) + 2n · Adv_pre(invOf A)` | `OTSHybrid.ots_reduction` |
+| Negligible along a polynomial family | `AsymptoticSecurity.ots_negligible` |
+| Marginal pseudorandomness insufficient | `OTSHybrid.marginal_insufficient` |
+
+The three premises (joint leakage indistinguishability, digest collision resistance, tagged preimage resistance) are named hypotheses about SHAKE256 and the psi commitment and remain unproved; reduction costs are the stated obligation `ReductionOverhead`. The adapter from the parsed Python verifier to the typed opening predicate (`OTSCrypto.slicesOK`) is unchanged and remains open.
