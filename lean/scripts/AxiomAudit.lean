@@ -30,10 +30,18 @@ def auditedModules : List Name := [
   `WaveLockProofs.OTSSignerGuard, `WaveLockProofs.OTSSignerConformance,
   `WaveLockProofs.RCAAgentState, `WaveLockProofs.RCATransitions,
   `WaveLockProofs.RCASafetyInvariants, `WaveLockProofs.RCADriftMetrics,
-  `WaveLockProofs.RCACounterexamples, `WaveLockProofs.RCAConformance]
+  `WaveLockProofs.RCACounterexamples, `WaveLockProofs.RCAConformance,
+  `WaveLockProofs.ByteExactRefinement]
 
 /-- Central theorem roots, by the property they establish. -/
 def centralRoots : List (String × Name) := [
+  ("CC-Core-v1-B: byte-exact digest refines the algebraic model",
+    `WaveLockProofs.ByteExact.ccHash_refines),
+  ("CC-Core-v1-B: absorption refines the model", `WaveLockProofs.ByteExact.absorbExec_refines),
+  ("CC-Core-v1-B: rounds refine the model", `WaveLockProofs.ByteExact.toS_runExec),
+  ("CC-Core-v1-B: squeeze refines the model", `WaveLockProofs.ByteExact.squeezeExec_refines),
+  ("CC-Core-v1-B: invalid lengths rejected", `WaveLockProofs.ByteExact.ccHashChecked_invalid),
+  ("CC-Core-v1-B: wrong version rejected", `WaveLockProofs.ByteExact.verify_rejects_version),
   ("signer: single use of key id and signing material",
     `WaveLockProofs.OTSSigner.signer_single_use),
   ("signer: secret values (given an injective derivation)",
