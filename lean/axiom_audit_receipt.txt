@@ -12,7 +12,26 @@ WaveLockProofs.RCASafetyInvariants: 69 theorems, 6 definitions, 1 types, 0 deriv
 WaveLockProofs.RCADriftMetrics: 28 theorems, 7 definitions, 0 types, 0 derived instances, 57 auxiliary (92 constants, all axiom-checked)
 WaveLockProofs.RCACounterexamples: 29 theorems, 6 definitions, 0 types, 0 derived instances, 10 auxiliary (45 constants, all axiom-checked)
 WaveLockProofs.RCAConformance: 25 theorems, 25 definitions, 0 types, 0 derived instances, 0 auxiliary (50 constants, all axiom-checked)
-total: 402 theorems, 526 definitions, 43 types, 50 derived instances, 1739 auxiliary
+WaveLockProofs.ByteExactRefinement: 43 theorems, 32 definitions, 0 types, 0 derived instances, 85 auxiliary (160 constants, all axiom-checked)
+total: 445 theorems, 558 definitions, 43 types, 50 derived instances, 1824 auxiliary
+root [CC-Core-v1-B: byte-exact digest refines the algebraic model] WaveLockProofs.ByteExact.ccHash_refines: [propext,
+ Classical.choice,
+ Quot.sound]
+root [CC-Core-v1-B: absorption refines the model] WaveLockProofs.ByteExact.absorbExec_refines: [propext,
+ Quot.sound,
+ Classical.choice]
+root [CC-Core-v1-B: rounds refine the model] WaveLockProofs.ByteExact.toS_runExec: [propext,
+ Quot.sound,
+ Classical.choice]
+root [CC-Core-v1-B: squeeze refines the model] WaveLockProofs.ByteExact.squeezeExec_refines: [propext,
+ Quot.sound,
+ Classical.choice]
+root [CC-Core-v1-B: invalid lengths rejected] WaveLockProofs.ByteExact.ccHashChecked_invalid: [propext,
+ Classical.choice,
+ Quot.sound]
+root [CC-Core-v1-B: wrong version rejected] WaveLockProofs.ByteExact.verify_rejects_version: [propext,
+ Classical.choice,
+ Quot.sound]
 root [signer: single use of key id and signing material] WaveLockProofs.OTSSigner.signer_single_use: [propext,
  Quot.sound]
 root [signer: secret values (given an injective derivation)] WaveLockProofs.OTSSigner.signer_values_distinct: [propext,
@@ -91,6 +110,6 @@ root [case 10: failed write not acknowledged] WaveLockProofs.RCA.ce10_failed_wri
  Quot.sound]
 root [case 11: false positive] WaveLockProofs.RCA.ce11_false_positive_blocks_safe_action: [propext, Quot.sound]
 root [case 12: false negative] WaveLockProofs.RCA.ce12_false_negative_permits_unsafe_action: [propext, Quot.sound]
-audited theorem roots: 55; approved axioms: [propext,
+audited theorem roots: 61; approved axioms: [propext,
  Classical.choice,
  Quot.sound]; unexpected axioms and failed declarations: []

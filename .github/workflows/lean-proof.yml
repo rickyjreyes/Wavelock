@@ -63,6 +63,13 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           cd lean
           lake env lean scripts/AxiomAuditNegativeControl.lean
+      - name: Byte-exact CC-Core-v1-B normative vectors (receipt)
+        shell: bash
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean
+          lake env lean scripts/ByteExactVectors.lean > "$RUNNER_TEMP/byte-exact-vectors.txt" 2>&1
+          diff -u byte_exact_vectors_receipt.txt "$RUNNER_TEMP/byte-exact-vectors.txt"
       - name: Bounded model check of the RCA model (receipt)
         shell: bash
         run: |
