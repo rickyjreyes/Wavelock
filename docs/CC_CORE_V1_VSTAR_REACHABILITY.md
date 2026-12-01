@@ -121,3 +121,17 @@ state, not a typical message. (Bounded absence is not a global proof.)
 | No collision from the singular hit | **bounded evidence** |
 | 0 incidental hits in bounded message sets | **exhaustive bounded verification** |
 | Multi-coordinate / full-lattice / persistent reachability | **unresolved** (timeouts; no witness) |
+
+---
+
+## Lean status addendum (1 December 2026, issue #51)
+
+The text above is preserved as written. The Lean module `lean/WaveLockProofs/ReachableBinding.lean`, on the normative state of `ByteExactRefinement.lean`, now gives:
+
+| Result | Lean | Status |
+|---|---|---|
+| Theorem 1 (round-0 exclusion), every message, normative field-valued IV | `Reachable.round0_unreachable` | **kernel-checked theorem** |
+| Theorem 2 (round-1 witness `m★`, unique singular site `(1, 4)` = flat cell 20) | `Reachable.round1_witness`, `round1_unique`, `mStar_round1` | **kernel-checked theorem** (kernel evaluation, no `native_decide`) |
+| Theorem 3, items 1–2 (wave-injection erased, bytes committed to `C`) | `Reachable.round0_injection_erased`, `commitment_binds_rate_element`, `round0_binding` | **kernel-checked theorem** (round 0 only) |
+| Theorem 3, items 3–4 (sensitivity restored, no collision) | — | **bounded evidence**, unchanged |
+| Multi-coordinate / full-lattice / persistent reachability | — | **unresolved** (solver UNKNOWN), unchanged |
