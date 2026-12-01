@@ -31,7 +31,8 @@ def auditedModules : List Name := [
   `WaveLockProofs.RCAAgentState, `WaveLockProofs.RCATransitions,
   `WaveLockProofs.RCASafetyInvariants, `WaveLockProofs.RCADriftMetrics,
   `WaveLockProofs.RCACounterexamples, `WaveLockProofs.RCAConformance,
-  `WaveLockProofs.ByteExactRefinement, `WaveLockProofs.ReachableBinding]
+  `WaveLockProofs.ByteExactRefinement, `WaveLockProofs.ReachableBinding,
+  `WaveLockProofs.OTSHybridReduction, `WaveLockProofs.AsymptoticSecurity]
 
 /-- Central theorem roots, by the property they establish. -/
 def centralRoots : List (String × Name) := [
@@ -53,6 +54,17 @@ def centralRoots : List (String × Name) := [
   ("binding: clock separates block positions", `WaveLockProofs.Reachable.pre_ne_of_ne),
   ("binding: sufficient condition (step injectivity)", `WaveLockProofs.Reachable.binding_of_stepInjective),
   ("binding: digest collisions exist by counting", `WaveLockProofs.Reachable.digest_collisions_exist),
+  ("OTS: real to ideal (joint leakage)", `WaveLockProofs.OTSHybrid.real_le_ideal),
+  ("OTS: simulation of the unrevealed half", `WaveLockProofs.OTSHybrid.sim),
+  ("OTS: uniform independent challenge", `WaveLockProofs.OTSHybrid.tagged_count),
+  ("OTS: tag guessing costs 2n", `WaveLockProofs.OTSHybrid.sum_unopened_le),
+  ("OTS: one-time reduction", `WaveLockProofs.OTSHybrid.ots_reduction),
+  ("OTS: marginal pseudorandomness insufficient", `WaveLockProofs.OTSHybrid.marginal_insufficient),
+  ("asymptotic: negligible closed under sums", `WaveLockProofs.AsymptoticSecurity.Negligible.add),
+  ("asymptotic: negligible times polynomial", `WaveLockProofs.AsymptoticSecurity.Negligible.mul_poly),
+  ("asymptotic: reduction overhead stays polynomial", `WaveLockProofs.AsymptoticSecurity.ReductionOverhead.poly),
+  ("asymptotic: OTS forger advantage negligible", `WaveLockProofs.AsymptoticSecurity.ots_negligible),
+  ("worst case does not give average case", `WaveLockProofs.AsymptoticSecurity.worst_case_not_average),
   ("signer: single use of key id and signing material",
     `WaveLockProofs.OTSSigner.signer_single_use),
   ("signer: secret values (given an injective derivation)",
