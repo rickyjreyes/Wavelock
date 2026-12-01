@@ -13,7 +13,8 @@ WaveLockProofs.RCADriftMetrics: 28 theorems, 7 definitions, 0 types, 0 derived i
 WaveLockProofs.RCACounterexamples: 29 theorems, 6 definitions, 0 types, 0 derived instances, 10 auxiliary (45 constants, all axiom-checked)
 WaveLockProofs.RCAConformance: 25 theorems, 25 definitions, 0 types, 0 derived instances, 0 auxiliary (50 constants, all axiom-checked)
 WaveLockProofs.ByteExactRefinement: 43 theorems, 32 definitions, 0 types, 0 derived instances, 85 auxiliary (160 constants, all axiom-checked)
-total: 445 theorems, 558 definitions, 43 types, 50 derived instances, 1824 auxiliary
+WaveLockProofs.ReachableBinding: 36 theorems, 14 definitions, 2 types, 0 derived instances, 47 auxiliary (99 constants, all axiom-checked)
+total: 481 theorems, 572 definitions, 45 types, 50 derived instances, 1871 auxiliary
 root [CC-Core-v1-B: byte-exact digest refines the algebraic model] WaveLockProofs.ByteExact.ccHash_refines: [propext,
  Classical.choice,
  Quot.sound]
@@ -30,6 +31,39 @@ root [CC-Core-v1-B: invalid lengths rejected] WaveLockProofs.ByteExact.ccHashChe
  Classical.choice,
  Quot.sound]
 root [CC-Core-v1-B: wrong version rejected] WaveLockProofs.ByteExact.verify_rejects_version: [propext,
+ Classical.choice,
+ Quot.sound]
+root [reachability: inductive characterization] WaveLockProofs.Reachable.reach_iff: [propext,
+ Classical.choice,
+ Quot.sound]
+root [reachability: round 0 avoids v_star] WaveLockProofs.Reachable.round0_unreachable: [propext,
+ Classical.choice,
+ Quot.sound]
+root [reachability: pinned round-1 witness] WaveLockProofs.Reachable.round1_witness: [propext,
+ Classical.choice,
+ Quot.sound]
+root [reachability: unique round-1 singular site] WaveLockProofs.Reachable.mStar_round1: [propext,
+ Classical.choice,
+ Quot.sound]
+root [binding: erased injection, committed bytes] WaveLockProofs.Reachable.commitment_binds_rate_element: [propext,
+ Quot.sound,
+ Classical.choice]
+root [binding: round-0 states bind block 0] WaveLockProofs.Reachable.round0_binding: [propext,
+ Quot.sound,
+ Classical.choice]
+root [binding: final merger gives digest equality] WaveLockProofs.Reachable.digestEq_of_final_merger: [propext,
+ Classical.choice,
+ Quot.sound]
+root [binding: merger with equal suffix] WaveLockProofs.Reachable.digestEq_of_merger_suffix: [propext,
+ Classical.choice,
+ Quot.sound]
+root [binding: clock separates block positions] WaveLockProofs.Reachable.pre_ne_of_ne: [propext,
+ Quot.sound,
+ Classical.choice]
+root [binding: sufficient condition (step injectivity)] WaveLockProofs.Reachable.binding_of_stepInjective: [propext,
+ Classical.choice,
+ Quot.sound]
+root [binding: digest collisions exist by counting] WaveLockProofs.Reachable.digest_collisions_exist: [propext,
  Classical.choice,
  Quot.sound]
 root [signer: single use of key id and signing material] WaveLockProofs.OTSSigner.signer_single_use: [propext,
@@ -110,6 +144,6 @@ root [case 10: failed write not acknowledged] WaveLockProofs.RCA.ce10_failed_wri
  Quot.sound]
 root [case 11: false positive] WaveLockProofs.RCA.ce11_false_positive_blocks_safe_action: [propext, Quot.sound]
 root [case 12: false negative] WaveLockProofs.RCA.ce12_false_negative_permits_unsafe_action: [propext, Quot.sound]
-audited theorem roots: 61; approved axioms: [propext,
+audited theorem roots: 72; approved axioms: [propext,
  Classical.choice,
  Quot.sound]; unexpected axioms and failed declarations: []

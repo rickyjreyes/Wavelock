@@ -31,7 +31,7 @@ def auditedModules : List Name := [
   `WaveLockProofs.RCAAgentState, `WaveLockProofs.RCATransitions,
   `WaveLockProofs.RCASafetyInvariants, `WaveLockProofs.RCADriftMetrics,
   `WaveLockProofs.RCACounterexamples, `WaveLockProofs.RCAConformance,
-  `WaveLockProofs.ByteExactRefinement]
+  `WaveLockProofs.ByteExactRefinement, `WaveLockProofs.ReachableBinding]
 
 /-- Central theorem roots, by the property they establish. -/
 def centralRoots : List (String × Name) := [
@@ -42,6 +42,17 @@ def centralRoots : List (String × Name) := [
   ("CC-Core-v1-B: squeeze refines the model", `WaveLockProofs.ByteExact.squeezeExec_refines),
   ("CC-Core-v1-B: invalid lengths rejected", `WaveLockProofs.ByteExact.ccHashChecked_invalid),
   ("CC-Core-v1-B: wrong version rejected", `WaveLockProofs.ByteExact.verify_rejects_version),
+  ("reachability: inductive characterization", `WaveLockProofs.Reachable.reach_iff),
+  ("reachability: round 0 avoids v_star", `WaveLockProofs.Reachable.round0_unreachable),
+  ("reachability: pinned round-1 witness", `WaveLockProofs.Reachable.round1_witness),
+  ("reachability: unique round-1 singular site", `WaveLockProofs.Reachable.mStar_round1),
+  ("binding: erased injection, committed bytes", `WaveLockProofs.Reachable.commitment_binds_rate_element),
+  ("binding: round-0 states bind block 0", `WaveLockProofs.Reachable.round0_binding),
+  ("binding: final merger gives digest equality", `WaveLockProofs.Reachable.digestEq_of_final_merger),
+  ("binding: merger with equal suffix", `WaveLockProofs.Reachable.digestEq_of_merger_suffix),
+  ("binding: clock separates block positions", `WaveLockProofs.Reachable.pre_ne_of_ne),
+  ("binding: sufficient condition (step injectivity)", `WaveLockProofs.Reachable.binding_of_stepInjective),
+  ("binding: digest collisions exist by counting", `WaveLockProofs.Reachable.digest_collisions_exist),
   ("signer: single use of key id and signing material",
     `WaveLockProofs.OTSSigner.signer_single_use),
   ("signer: secret values (given an injective derivation)",
