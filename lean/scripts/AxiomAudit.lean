@@ -32,7 +32,8 @@ def auditedModules : List Name := [
   `WaveLockProofs.RCASafetyInvariants, `WaveLockProofs.RCADriftMetrics,
   `WaveLockProofs.RCACounterexamples, `WaveLockProofs.RCAConformance,
   `WaveLockProofs.ByteExactRefinement, `WaveLockProofs.ReachableBinding,
-  `WaveLockProofs.OTSHybridReduction, `WaveLockProofs.AsymptoticSecurity]
+  `WaveLockProofs.OTSHybridReduction, `WaveLockProofs.AsymptoticSecurity,
+  `WaveLockProofs.OTSReductionCost, `WaveLockProofs.OTSSliceCorrespondence]
 
 /-- Central theorem roots, by the property they establish. -/
 def centralRoots : List (String × Name) := [
@@ -70,6 +71,23 @@ def centralRoots : List (String × Name) := [
   ("asymptotic: reduction overhead stays polynomial", `WaveLockProofs.AsymptoticSecurity.ReductionOverhead.poly),
   ("asymptotic: OTS forger advantage negligible", `WaveLockProofs.AsymptoticSecurity.ots_negligible),
   ("worst case does not give average case", `WaveLockProofs.AsymptoticSecurity.worst_case_not_average),
+  ("OTS cost: distinguisher program computes distOf", `WaveLockProofs.OTSCost.distProg_val),
+  ("OTS cost: collision-finder program computes collOf", `WaveLockProofs.OTSCost.collProg_val),
+  ("OTS cost: inverter program computes invOf", `WaveLockProofs.OTSCost.invProg_val),
+  ("OTS cost: distinguisher bound with verification pass", `WaveLockProofs.OTSCost.distProg_le),
+  ("OTS cost: collision-finder bound", `WaveLockProofs.OTSCost.collProg_le),
+  ("OTS cost: inverter bound", `WaveLockProofs.OTSCost.invProg_le),
+  ("OTS cost: ReductionOverhead derived", `WaveLockProofs.OTSCost.reductionOverhead_derived),
+  ("OTS cost: polynomial time, every execution", `WaveLockProofs.OTSCost.polyTime_pointwise),
+  ("OTS cost: polynomial memory", `WaveLockProofs.OTSCost.polySpace_derived),
+  ("OTS scope: a digest collision is a forgery", `WaveLockProofs.OTSCost.collisionForger_advReal),
+  ("OTS scope: collision premise fails for collision forgers",
+    `WaveLockProofs.OTSCost.collisionForger_advColl),
+  ("OTS scope: generic exhaustive attack cost", `WaveLockProofs.OTSCost.exhaustive_attack),
+  ("OTS slices: transcribed slice check", `WaveLockProofs.OTSSlices.slicesSpec_iff),
+  ("OTS slices: acceptance is the reduction's condition",
+    `WaveLockProofs.OTSSlices.slicesSpec_iff_accepts),
+  ("OTS slices: verifyOTS with the transcribed check", `WaveLockProofs.OTSSlices.verifyOTS_slices),
   ("signer: single use of key id and signing material",
     `WaveLockProofs.OTSSigner.signer_single_use),
   ("signer: secret values (given an injective derivation)",

@@ -16,7 +16,9 @@ WaveLockProofs.ByteExactRefinement: 43 theorems, 32 definitions, 0 types, 0 deri
 WaveLockProofs.ReachableBinding: 42 theorems, 14 definitions, 2 types, 0 derived instances, 45 auxiliary (103 constants, all axiom-checked)
 WaveLockProofs.OTSHybridReduction: 13 theorems, 33 definitions, 2 types, 0 derived instances, 40 auxiliary (88 constants, all axiom-checked)
 WaveLockProofs.AsymptoticSecurity: 15 theorems, 16 definitions, 2 types, 0 derived instances, 29 auxiliary (62 constants, all axiom-checked)
-total: 515 theorems, 621 definitions, 49 types, 50 derived instances, 1938 auxiliary
+WaveLockProofs.OTSReductionCost: 55 theorems, 41 definitions, 4 types, 0 derived instances, 149 auxiliary (249 constants, all axiom-checked)
+WaveLockProofs.OTSSliceCorrespondence: 7 theorems, 14 definitions, 1 types, 0 derived instances, 50 auxiliary (72 constants, all axiom-checked)
+total: 577 theorems, 676 definitions, 54 types, 50 derived instances, 2137 auxiliary
 root [CC-Core-v1-B: byte-exact digest refines the algebraic model] WaveLockProofs.ByteExact.ccHash_refines: [propext,
  Classical.choice,
  Quot.sound]
@@ -101,6 +103,45 @@ root [asymptotic: OTS forger advantage negligible] WaveLockProofs.AsymptoticSecu
 root [worst case does not give average case] WaveLockProofs.AsymptoticSecurity.worst_case_not_average: [propext,
  Quot.sound,
  Classical.choice]
+root [OTS cost: distinguisher program computes distOf] WaveLockProofs.OTSCost.distProg_val: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS cost: collision-finder program computes collOf] WaveLockProofs.OTSCost.collProg_val: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS cost: inverter program computes invOf] WaveLockProofs.OTSCost.invProg_val: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS cost: distinguisher bound with verification pass] WaveLockProofs.OTSCost.distProg_le: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS cost: collision-finder bound] WaveLockProofs.OTSCost.collProg_le: [propext, Quot.sound, Classical.choice]
+root [OTS cost: inverter bound] WaveLockProofs.OTSCost.invProg_le: [propext, Quot.sound, Classical.choice]
+root [OTS cost: ReductionOverhead derived] WaveLockProofs.OTSCost.reductionOverhead_derived: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS cost: polynomial time, every execution] WaveLockProofs.OTSCost.polyTime_pointwise: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS cost: polynomial memory] WaveLockProofs.OTSCost.polySpace_derived: [propext, Quot.sound, Classical.choice]
+root [OTS scope: a digest collision is a forgery] WaveLockProofs.OTSCost.collisionForger_advReal: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS scope: collision premise fails for collision forgers] WaveLockProofs.OTSCost.collisionForger_advColl: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS scope: generic exhaustive attack cost] WaveLockProofs.OTSCost.exhaustive_attack: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS slices: transcribed slice check] WaveLockProofs.OTSSlices.slicesSpec_iff: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS slices: acceptance is the reduction's condition] WaveLockProofs.OTSSlices.slicesSpec_iff_accepts: [propext,
+ Quot.sound,
+ Classical.choice]
+root [OTS slices: verifyOTS with the transcribed check] WaveLockProofs.OTSSlices.verifyOTS_slices: [propext,
+ Quot.sound,
+ Classical.choice]
 root [signer: single use of key id and signing material] WaveLockProofs.OTSSigner.signer_single_use: [propext,
  Quot.sound]
 root [signer: secret values (given an injective derivation)] WaveLockProofs.OTSSigner.signer_values_distinct: [propext,
@@ -179,6 +220,6 @@ root [case 10: failed write not acknowledged] WaveLockProofs.RCA.ce10_failed_wri
  Quot.sound]
 root [case 11: false positive] WaveLockProofs.RCA.ce11_false_positive_blocks_safe_action: [propext, Quot.sound]
 root [case 12: false negative] WaveLockProofs.RCA.ce12_false_negative_permits_unsafe_action: [propext, Quot.sound]
-audited theorem roots: 86; approved axioms: [propext,
+audited theorem roots: 101; approved axioms: [propext,
  Classical.choice,
  Quot.sound]; unexpected axioms and failed declarations: []
