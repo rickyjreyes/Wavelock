@@ -135,3 +135,16 @@ The text above is preserved as written. The Lean module `lean/WaveLockProofs/Rea
 | Theorem 3, items 1–2 (wave-injection erased, bytes committed to `C`) | `Reachable.round0_injection_erased`, `commitment_binds_rate_element`, `round0_binding` | **kernel-checked theorem** (round 0 only) |
 | Theorem 3, items 3–4 (sensitivity restored, no collision) | — | **bounded evidence**, unchanged |
 | Multi-coordinate / full-lattice / persistent reachability | — | **unresolved** (solver UNKNOWN), unchanged |
+
+## Correction and multiblock status (3 December 2026, issue #51)
+
+The sufficient binding theorem `binding_of_stepInjective` (PR #55) assumed that the block step (injection, then 32 coupled rounds) is injective jointly in the state and the block. That premise is false: the step maps `p^576` (state, block) pairs into `p^512` states (`Reachable.not_stepInjective`). The theorem was therefore vacuous and is withdrawn. The results in the table above are unaffected.
+
+| Result | Lean | Status |
+|---|---|---|
+| The block step is not injective | `Reachable.not_stepInjective` | **kernel-checked theorem** |
+| Full-state mergers after absorption: for every admissible length `L ≥ 1984` bytes, two distinct messages of length `L` reach the same absorbed state and so the same digest | `Reachable.absorbed_merger_exists`, `not_binding_at_length` | **kernel-checked theorem** (counting; no explicit pair) |
+| The wave round is not injective (constant fields `1` and `504492578`) | `Reachable.wave_not_injective` | **kernel-checked theorem** |
+| Absorbed-state binding for messages shorter than 1984 bytes | — | **open** |
+
+This is a scoped counterexample to absorbed-state binding, not an attack: the counting argument exhibits no colliding pair and says nothing about the cost of finding one.
