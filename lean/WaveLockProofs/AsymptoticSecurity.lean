@@ -24,8 +24,11 @@ collision finder `OTSHybrid.collOf A` is explicit.
 **Efficient adversaries.** Lean functions carry no cost, so efficiency is an explicit cost bound
 attached to an adversary family (`PolyBounded`). The reductions of `OTSHybrid` run the forger once
 and add `2n` commitment evaluations, one table sample and one signing response. That overhead is
-the resource-accounting obligation `ReductionOverhead`. It is stated, not derived from a cost
-semantics, and polynomial bounds pass through it (`ReductionOverhead.poly`).
+the resource-accounting obligation `ReductionOverhead`, and polynomial bounds pass through it
+(`ReductionOverhead.poly`). It is stated here. `OTSReductionCost` derives it from a cost
+semantics of the three reductions (`OTSCost.reductionOverhead_derived`). The distinguisher also
+pays a verification pass that "`2n` commitment evaluations" does not count: one more digest, `n`
+hashes of the forged openings and `n + 1` comparisons. That pass goes into `costS`.
 
 **The asymptotic theorem** (`ots_negligible`). Along a security-parameter family, if the joint,
 collision and tagged-preimage advantages of the three explicit reductions are negligible and the

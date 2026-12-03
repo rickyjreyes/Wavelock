@@ -132,3 +132,27 @@ The text above is preserved. `lean/WaveLockProofs/OTSHybridReduction.lean` now m
 | Marginal pseudorandomness insufficient | `OTSHybrid.marginal_insufficient` |
 
 The three premises (joint leakage indistinguishability, digest collision resistance, tagged preimage resistance) are named hypotheses about SHAKE256 and the psi commitment and remain unproved; reduction costs are the stated obligation `ReductionOverhead`. The adapter from the parsed Python verifier to the typed opening predicate (`OTSCrypto.slicesOK`) is unchanged and remains open.
+
+## Cost semantics, slice adapter and the scope of the collision premise (3 December 2026)
+
+The text above is preserved. Two modules replace two of the gaps it names.
+
+**Costs, derived** (`lean/WaveLockProofs/OTSReductionCost.lean`). The three reductions are written as programs over the primitive operations: slot commitment, digest, leakage, the forger's two phases, table read, and comparisons. The program text determines both the value and the cost.
+
+| Statement | Lean |
+|---|---|
+| The programs compute `distOf`, `collOf`, `invOf` | `OTSCost.distProg_val`, `collProg_val`, `invProg_val` |
+| Exact costs: sums over the operations executed | `distProg_cost`, `collProg_cost`, `invProg_cost` |
+| Collision finder and inverter: at most `cA + 2n·cH + cL + cD + 3n·cR` | `collProg_le`, `invProg_le` |
+| Distinguisher: at most `cA + 2n·cH + cV + cD + cDf + 3n·cR + (n+1)·cE` | `distProg_le` |
+| `ReductionOverhead` holds for the worst-case costs, with `costS` the side costs | `reductionOverhead_derived` |
+| One polynomial bound for every execution; polynomial memory | `polyTime_pointwise`, `polySpace_derived` |
+
+Correction: the distinguisher must check the forgery, which costs one more digest, `n` hashes of the forged openings and `n + 1` comparisons. "`2n` commitment evaluations" does not count this pass. The openings are adversarial and of unbounded length, so their hashing cost `cV` comes from the forger's output length, not from the honest bound `cH`.
+
+**The slice adapter** (`lean/WaveLockProofs/OTSSliceCorrespondence.lean`). It transcribes the slice loop of `verify_ots` at revision `8c2f33c`, including the Python failure semantics. The transcribed check accepts exactly when the revealed list parses to openings `σ` with `H(i, D m i)(σ i) = pk(i, D m i)` at every position (`OTSSlices.slicesSpec_iff_accepts`), which is the acceptance condition of `ots_reduction`. `verifyOTS_slices` instantiates the opaque field. `tests/test_ots_slice_conformance.py` runs a Python transcription of the Lean definitions against `verify_ots` on real keys and adversarial slice lists. That is finite evidence, not a refinement proof of CPython.
+
+**Scope of the collision premise.** A digest collision `m ≠ m'`, `D m = D m'`, is a forgery. The forger queries `m` and outputs `m'` with the same signature, and it wins with probability 1 (`OTSCost.collisionForger_advReal`). An `n`-bit digest on more than `2^n` messages has collisions (`exists_collision`).
+
+So one-time unforgeability against non-uniform forgers fails for every compressing digest, and so does the premise `hC` of `ots_negligible` (`collisionForger_advColl`). `hC` is therefore a statement about efficient collision *discovery* by the given forger family. The only discovery cost proved is the generic upper bound of `2^n + 1` digest evaluations (`exhaustive_attack`). No lower bound on any attack cost is proved, and none of the three premises is proved for SHAKE256 or the psi commitment. Issue #52 remains open for those premises.
+

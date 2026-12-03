@@ -29,3 +29,5 @@ import WaveLockProofs.ByteExactRefinement
 import WaveLockProofs.ReachableBinding
 import WaveLockProofs.OTSHybridReduction
 import WaveLockProofs.AsymptoticSecurity
+import WaveLockProofs.OTSReductionCost
+import WaveLockProofs.OTSSliceCorrespondence
