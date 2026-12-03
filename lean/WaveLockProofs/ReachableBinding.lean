@@ -38,16 +38,26 @@ first block for every message (`round0_binding`), so the erasure merges no round
   (`pre_eq_of_merger`, `digestEq_of_merger_suffix`).
 * Mergers occur only at equal block positions, because the round index is part of the state
   (`pre_ne_of_ne`).
-* **Sufficient binding condition** (`binding_of_stepInjective`). If every block step
-  (injection followed by 32 coupled rounds) is injective jointly in the state and the block, the
-  absorbed state determines the admissible message, so a digest collision can only arise in the
-  squeeze. Whether the actual step is injective on reachable states is **open**.
 * Digest equality does not imply a merger: the squeeze reads only part of `C`
   (`MultiBlock.squeezeRound_not_injective`), and some messages collide by counting
   (`digest_collisions_exist`).
 
+**6. No injectivity condition; scoped counterexamples.**
+* The block step maps `p^576` (state, block) pairs into `p^512` states, so it is never injective
+  (`not_stepInjective`). PR #55 stated a sufficient binding theorem with this premise
+  (`binding_of_stepInjective`); the premise is false, so that theorem was vacuous. It is
+  withdrawn.
+* **Full-state mergers exist.** For every admissible length `L ≥ 1984` bytes, two distinct
+  messages of length `L` reach the same absorbed state, both fields and the round index
+  (`absorbed_merger_exists`). So the absorbed state does not bind messages of these lengths
+  (`not_binding_at_length`), and these digest collisions arise in absorption, not in the squeeze.
+  The proof counts (`256^L ≥ 2^15872` messages, fewer than `2^15872` states) and exhibits no pair.
+* The round dynamics give no injectivity condition either: the wave round sends the constant
+  fields `1` and `504492578` to the same field (`wave_not_injective`).
+
 **Kept open.** Multi-coordinate, full-lattice and persistent `v_star` reachability (solver
-`UNKNOWN`), injectivity of the block step on reachable states, and every collision, preimage or
+`UNKNOWN`); whether the absorbed state binds messages shorter than 1984 bytes (counting does not
+decide it, and no merger is known); explicit merger or collision pairs; and every preimage or
 attack-cost statement.
 -/
 
@@ -297,7 +307,8 @@ theorem pre_ne_of_ne {m m' : List Byte} {k k' : Nat} (h : k ≠ k') : pre m k �
   omega
 
 /-- The block step (injection, then 32 coupled rounds) is injective jointly in state and block.
-This is the sufficient condition of `binding_of_stepInjective`; it is **not** established. -/
+This was the premise of a sufficient binding theorem (PR #55). It is **false**, by counting
+(`not_stepInjective`), so that theorem was vacuous and is withdrawn. -/
 def StepInjective : Prop :=
   ∀ (k : Nat) (last : Bool), Function.Injective
     (fun p : CCState × (Fin 64 → CCField) => concreteEvolveT (32 * k) (injectBlock p.1 p.2 k last))
@@ -315,47 +326,6 @@ theorem packBlockField_beyond (m : List Byte) {k : Nat} (hk : nb m ≤ k) (c : F
   rw [List.getD_eq_default _ _ (by omega), List.getD_eq_default _ _ (by omega),
     List.getD_eq_default _ _ (by omega)]
 
-/-- **Sufficient binding condition.** If the block step is injective, the absorbed state determines
-the admissible message: a full-state merger after absorption is impossible, so every digest
-collision arises in the squeeze. -/
-theorem binding_of_stepInjective (hinj : StepInjective) {m m' : List Byte} (hm : admissible m)
-    (hm' : admissible m') (h : pre m (nb m) = pre m' (nb m')) : m = m' := by
-  have hnb : nb m = nb m' := by
-    have := congrArg Prod.snd h
-    rw [pre_clock, pre_clock] at this
-    omega
-  -- backward induction over the blocks
-  have key : ∀ n, n ≤ nb m → pre m (nb m - n) = pre m' (nb m - n) ∧
-      ∀ j, nb m - n ≤ j → j < nb m → packBlockField (pad m) j = packBlockField (pad m') j := by
-    intro n
-    induction n with
-    | zero => intro _; exact ⟨by rw [Nat.sub_zero]; nth_rewrite 2 [hnb]; exact h, fun j h1 h2 => by omega⟩
-    | succ n ih =>
-      intro hn
-      obtain ⟨hpre, hblk⟩ := ih (by omega)
-      set j := nb m - (n + 1) with hj
-      have hj1 : nb m - n = j + 1 := by omega
-      rw [hj1] at hpre
-      have hstep := congrArg Prod.fst hpre
-      change (absorbStep concreteEvolveT (pad m) (nb m) j (pre m j)).1 =
-        (absorbStep concreteEvolveT (pad m') (nb m') j (pre m' j)).1 at hstep
-      simp only [absorbStep, pre_clock, ← hnb] at hstep
-      have hp := hinj j (j == nb m - 1) (a₁ := ((pre m j).1, packBlockField (pad m) j))
-        (a₂ := ((pre m' j).1, packBlockField (pad m') j)) hstep
-      simp only [Prod.mk.injEq] at hp
-      obtain ⟨h1, h2⟩ := hp
-      refine ⟨Prod.ext h1 (by rw [pre_clock, pre_clock]), fun i hi1 hi2 => ?_⟩
-      rcases Nat.eq_or_lt_of_le hi1 with rfl | hlt
-      · exact h2
-      · exact hblk i (by omega) hi2
-  obtain ⟨-, hall⟩ := key (nb m) le_rfl
-  apply encoding_injective hm hm'
-  · exact hnb
-  · intro k c
-    by_cases hk : k < nb m
-    · exact congrFun (hall k (by omega) hk) c
-    · rw [packBlockField_beyond m (by omega), packBlockField_beyond m' (by omega)]
-
 /-- **Digest collisions exist** among admissible messages, by counting: digest equality cannot be
 excluded, whether or not any merger occurs. -/
 theorem digest_collisions_exist :
@@ -370,6 +340,88 @@ theorem digest_collisions_exist :
   simp only [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi1, List.getElem?_eq_getElem hi2,
     Option.getD_some] at this
   exact this
+
+/-! ## 6. No injectivity condition: scoped counterexamples -/
+
+/-- The step's domain is larger than its codomain: `p^576` pairs against `p^512` states. -/
+theorem card_state_lt_step :
+    Fintype.card CCState < Fintype.card (CCState × (Fin 64 → CCField)) := by
+  rw [Fintype.card_prod CCState (Fin 64 → CCField)]
+  apply lt_mul_of_one_lt_right Fintype.card_pos
+  rw [Fintype.card_fun, Fintype.card_fin, ZMod.card]
+  exact Nat.one_lt_pow (by norm_num) (by norm_num)
+
+/-- **The block step is not injective** (already for `k = 0`, `last = false`): `StepInjective` is
+false. -/
+theorem not_stepInjective : ¬ StepInjective := fun h =>
+  absurd (Fintype.card_le_of_injective _ (h 0 false)) (not_le.mpr card_state_lt_step)
+
+/-- `p^512 < 256^L` for `L ≥ 1984`, because `p < 2^31` and `31 · 512 = 8 · 1984`. The base and
+the exponent are variables so that no `2^15872` literal is evaluated. -/
+theorem state_count_bound {t e L : Nat} (ht : t = 2) (he : e = 512) (hL : 1984 ≤ L) :
+    (2147483647 : Nat) ^ e < (t ^ 8) ^ L := by
+  have hp : (2147483647 : Nat) < t ^ 31 := by subst ht; norm_num
+  rw [← pow_mul]
+  calc (2147483647 : Nat) ^ e < (t ^ 31) ^ e := Nat.pow_lt_pow_left hp (by omega)
+    _ = t ^ (31 * e) := (pow_mul t 31 e).symm
+    _ ≤ t ^ (8 * L) := Nat.pow_le_pow_right (by omega) (by omega)
+
+/-- There are fewer model states than messages of any length `L ≥ 1984`. -/
+theorem card_state_lt_messages (L : Nat) (hL : 1984 ≤ L) :
+    Fintype.card CCState < Fintype.card (Fin L → Byte) := by
+  have e1 : Fintype.card CCState = 2147483647 ^ 256 * 2147483647 ^ 256 := by
+    rw [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, ZMod.card]
+  have e2 : Fintype.card (Fin L → Byte) = 256 ^ L := by
+    rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
+  rw [e1, e2, ← pow_add, show (256 : Nat) ^ L = (2 ^ 8) ^ L by norm_num]
+  exact state_count_bound rfl rfl hL
+
+/-- **Scoped counterexample: full-state mergers exist.** For every admissible length `L ≥ 1984`,
+two distinct messages of length `L` reach the same model state after the last block, both fields
+and the round index, and so have the same digest (`digestEq_of_final_merger`). There are
+`256^L ≥ 2^15872` messages of length `L` and fewer than `2^15872` states. The proof counts; it
+exhibits no pair. -/
+theorem absorbed_merger_exists (L : Nat) (hL : 1984 ≤ L) (hadm : 8 * L < 2 ^ 64) :
+    ∃ m m' : List Byte, m.length = L ∧ m'.length = L ∧ admissible m ∧ admissible m' ∧
+      nb m = nb m' ∧ Merger m m' (nb m) := by
+  obtain ⟨x, y, hxy, hf⟩ := Fintype.exists_ne_map_eq_of_card_lt
+    (fun x : Fin L → Byte => (pre (List.ofFn x) (nb (List.ofFn x))).1)
+    (card_state_lt_messages L hL)
+  have hnb : nb (List.ofFn x) = nb (List.ofFn y) := by
+    simp only [nb, pad_length, List.length_ofFn]
+  have hadm' : ∀ z : Fin L → Byte, admissible (List.ofFn z) := fun z => by
+    show 8 * (List.ofFn z).length < 2 ^ 64
+    rw [List.length_ofFn]
+    exact hadm
+  refine ⟨List.ofFn x, List.ofFn y, List.length_ofFn, List.length_ofFn, hadm' x, hadm' y, hnb,
+    fun he => hxy (List.ofFn_injective he), Prod.ext ?_ ?_⟩
+  · have hf' : (pre (List.ofFn x) (nb (List.ofFn x))).1 =
+        (pre (List.ofFn y) (nb (List.ofFn y))).1 := hf
+    rw [hnb] at hf' ⊢
+    exact hf'
+  · rw [pre_clock, pre_clock]
+
+/-- The absorbed state does not bind the messages of any admissible length `L ≥ 1984`. -/
+theorem not_binding_at_length (L : Nat) (hL : 1984 ≤ L) (hadm : 8 * L < 2 ^ 64) :
+    ¬ ∀ m m' : List Byte, m.length = L → m'.length = L → pre m (nb m) = pre m' (nb m') →
+      m = m' := by
+  intro h
+  obtain ⟨m, m', hm, hm', -, -, hnb, hne, he⟩ := absorbed_merger_exists L hL hadm
+  exact hne (h m m' hm hm' (by rw [← hnb]; exact he))
+
+/-- **The wave round is not injective.** On a constant field the Laplacian vanishes, and
+`3 · 1431655765 = 1` in the field, so the round acts as `u ↦ 2u − 3u³`. The constant fields `1`
+and `504492578` both go to the constant field `−1`. So the round dynamics offer no injectivity
+condition either. -/
+theorem wave_not_injective : ¬ Function.Injective (candidateBWave (F := CCField)) := by
+  intro h
+  have he : candidateBWave (F := CCField) (fun _ => 1) = candidateBWave (fun _ => 504492578) := by
+    funext x
+    simp only [candidateBWave, waveRound, torusLap]
+    decide +kernel
+  have h1 := congrFun (h he) (0, 0)
+  revert h1
+  decide +kernel
 
 end Reachable
 end WaveLockProofs

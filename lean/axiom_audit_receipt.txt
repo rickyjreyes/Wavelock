@@ -13,10 +13,10 @@ WaveLockProofs.RCADriftMetrics: 28 theorems, 7 definitions, 0 types, 0 derived i
 WaveLockProofs.RCACounterexamples: 29 theorems, 6 definitions, 0 types, 0 derived instances, 10 auxiliary (45 constants, all axiom-checked)
 WaveLockProofs.RCAConformance: 25 theorems, 25 definitions, 0 types, 0 derived instances, 0 auxiliary (50 constants, all axiom-checked)
 WaveLockProofs.ByteExactRefinement: 43 theorems, 32 definitions, 0 types, 0 derived instances, 85 auxiliary (160 constants, all axiom-checked)
-WaveLockProofs.ReachableBinding: 36 theorems, 14 definitions, 2 types, 0 derived instances, 47 auxiliary (99 constants, all axiom-checked)
+WaveLockProofs.ReachableBinding: 42 theorems, 14 definitions, 2 types, 0 derived instances, 45 auxiliary (103 constants, all axiom-checked)
 WaveLockProofs.OTSHybridReduction: 13 theorems, 33 definitions, 2 types, 0 derived instances, 40 auxiliary (88 constants, all axiom-checked)
 WaveLockProofs.AsymptoticSecurity: 15 theorems, 16 definitions, 2 types, 0 derived instances, 29 auxiliary (62 constants, all axiom-checked)
-total: 509 theorems, 621 definitions, 49 types, 50 derived instances, 1940 auxiliary
+total: 515 theorems, 621 definitions, 49 types, 50 derived instances, 1938 auxiliary
 root [CC-Core-v1-B: byte-exact digest refines the algebraic model] WaveLockProofs.ByteExact.ccHash_refines: [propext,
  Classical.choice,
  Quot.sound]
@@ -62,10 +62,19 @@ root [binding: merger with equal suffix] WaveLockProofs.Reachable.digestEq_of_me
 root [binding: clock separates block positions] WaveLockProofs.Reachable.pre_ne_of_ne: [propext,
  Quot.sound,
  Classical.choice]
-root [binding: sufficient condition (step injectivity)] WaveLockProofs.Reachable.binding_of_stepInjective: [propext,
+root [binding: digest collisions exist by counting] WaveLockProofs.Reachable.digest_collisions_exist: [propext,
  Classical.choice,
  Quot.sound]
-root [binding: digest collisions exist by counting] WaveLockProofs.Reachable.digest_collisions_exist: [propext,
+root [binding: the block step is not injective] WaveLockProofs.Reachable.not_stepInjective: [propext,
+ Classical.choice,
+ Quot.sound]
+root [binding: full-state mergers at every length >= 1984] WaveLockProofs.Reachable.absorbed_merger_exists: [propext,
+ Classical.choice,
+ Quot.sound]
+root [binding: absorbed state does not bind long messages] WaveLockProofs.Reachable.not_binding_at_length: [propext,
+ Quot.sound,
+ Classical.choice]
+root [binding: the wave round is not injective] WaveLockProofs.Reachable.wave_not_injective: [propext,
  Classical.choice,
  Quot.sound]
 root [OTS: real to ideal (joint leakage)] WaveLockProofs.OTSHybrid.real_le_ideal: [propext,
@@ -170,6 +179,6 @@ root [case 10: failed write not acknowledged] WaveLockProofs.RCA.ce10_failed_wri
  Quot.sound]
 root [case 11: false positive] WaveLockProofs.RCA.ce11_false_positive_blocks_safe_action: [propext, Quot.sound]
 root [case 12: false negative] WaveLockProofs.RCA.ce12_false_negative_permits_unsafe_action: [propext, Quot.sound]
-audited theorem roots: 83; approved axioms: [propext,
+audited theorem roots: 86; approved axioms: [propext,
  Classical.choice,
  Quot.sound]; unexpected axioms and failed declarations: []
