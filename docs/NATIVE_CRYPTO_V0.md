@@ -1,0 +1,106 @@
+# WaveLock native cryptography: isolated v0 research build
+
+**UNVALIDATED. NOT FOR PRODUCTION, FUNDS, OR SECRETS.** This namespace is an
+experimental implementation checkpoint for issues #59–#63. It is not a
+replacement for the existing encryption/OTS CLI, does not change CC-Core-v1-B
+or its vectors, and makes no classical or post-quantum security claim.
+
+## Implemented and blocked
+
+| Issue | Implementation | Security status |
+|---|---|---|
+| #59 | Native hash, XOF, keyed expansion | Unproved; fixed CC-Core-v1-B parameters |
+| #60 | Native pre-shared-key encrypt-then-tag candidate | Unproved PRF, authentication and composition |
+| #61 | Naive iteration-count agreement negative control | OPEN: no justified trapdoor or native KEM |
+| #62 | Native-hash Lamport OTS, process-local single-use API | Unproved one-time unforgeability; no durable or distributed state |
+| #63 | Signed pre-shared-key envelope functional integration | OPEN: no native KEM or quantum security argument |
+
+All five remain open. This is an experimental build, not a proof of security.
+
+## Exact semantics
+
+In `wavelock/native_crypto/core.py`, the byte transcript is
+`b"WaveLock-Native-Research-v0" || 0x00 || u8(domain_length) || domain ||
+u8(field_count) || (u32be(field_length) || field)*`.
+Domain length 1–64; at most 16 fields, each at most 8192 bytes. Outputs are
+bounded to 4096 bytes. The underlying absorb/squeeze uses the frozen
+CC-Core-v1-B optimized path, with its global round clock and padding unchanged.
+The pure-Python core independently reproduces the XOF vector. No conventional
+hash is used by these routines.
+
+- Hash: 32 bytes in domain `hash`.
+- XOF: prefix-consistent requested bytes in domain `xof`.
+- KDF: domain `kdf`, fields (32-byte key, context, u32be(output length)).
+  This is a keyed expansion candidate only, not an entropy extractor or a
+  password hashing function.
+- Encryption: independent candidate keys from KDF contexts
+  `etm-encryption` and `etm-authentication`; fresh 24-byte OS-generated nonce;
+  stream = domain `etm-stream` over (enc key, version, nonce), XOR plaintext;
+  32-byte tag = domain `etm-tag` over (MAC key, version, nonce, AAD, ciphertext).
+  Version `WL-NATIVE-ETM-v0`; up to 4096 bytes each of payload and AAD.
+  Compare full tag before producing plaintext; no caller-supplied nonce.
+  Replays are not prevented by authentication. No secure erasure or
+  side-channel resistance is established.
+- OTS: 512 independent OS-random 32-byte secret slices; ordered public
+  concatenation of 512 commitments in domain `ots-commit`, over
+  (u16be(index), secret). Message digest domain `ots-message` binds both
+  8192-byte halves of the public key and message. MSB-first digest bit i
+  selects slice 2i+bit; concatenate the 256 selected secrets. Public key is
+  16384 bytes; signature is 8192 bytes. Verification requires a trusted
+  external public key, checks every selected commitment, and rejects malformed
+  length. In-memory signing key consumes once with a process lock; ordinary
+  copy/serialization and forked-process signing are rejected. This is not
+  rollback-resistant, distributed, or a secure key-storage system. Python
+  memory cannot guarantee zeroization.
+- Integrated workflow: pre-shared key seal, then OTS signs a 32-byte digest
+  in domain `signed-envelope` binding (version, nonce, ciphertext, tag, AAD).
+  Receiver verifies against a separately trusted public key, then checks
+  authentication/decrypts. No key exchange, identity infrastructure, replay
+  ledger, or wire codec is provided by v0.
+
+OS entropy and constant-time byte comparison helpers are incidental
+dependencies; no RSA, ECC, lattice KEM, AES, SHA or ChaCha primitive is invoked
+by the new native namespace.
+
+## Why #61 stays open
+
+A one-way digest does not give a public-key trapdoor. The wave round is not
+injective (see #51), which also prevents treating it as a general reversible
+trapdoor permutation. A tempting commutative iteration agreement would publish
+A = F^a(g), B = F^b(g) and compute F^(a+b)(g). If the honest implementation
+computes F^a serially, public orbit enumeration from g reaches A in at most a
+rounds, and any matching exponent t yields F^t(B) = F^b(A). Thus the observer
+can recover the shared state with work comparable to honest evaluation, even
+if the orbit is not injective. The executable bounded negative control in
+`kem_research.py` tests this exact construction. It is NOT a general
+impossibility theorem for different trapdoor constructions, nor a KEM API.
+No fake public-key implementation or hidden conventional fallback is supplied.
+
+## Outstanding security obligations
+
+- CC-Core-v1-B's state mergers and singular reachability are documented in
+  #51; the counting result for messages of length >=1984 bytes does not give
+  an efficient attack, nor does it establish shorter-message security.
+- The XOF's longer output is not evidence of increased security. Native keyed
+  expansion is not established pseudorandom; authentication and encryption
+  are conditional on new, independent PRF and unforgeability assumptions.
+- The OTS inherits unproved native preimage/second-preimage and digest
+  properties; index and public-key binding do not establish security.
+- No scalable security parameter family or average-case hardness reduction,
+  quantum query model/resource analysis, production entropy lifecycle,
+  side-channel review, independent cryptanalysis or CCA/unforgeability claim
+  has been completed. #32, #35, #37, #51, #52 remain relevant.
+- Maintain established cryptography as the production reference. Do not switch
+  any default path to these experiments.
+
+## Reproduce
+
+```sh
+python -m pytest tests/test_native_crypto_v0.py -q
+```
+
+The suite checks fixed hash/XOF/KDF/cipher vectors, reference squeeze parity,
+domain framing, length limits, nonce freshness, boundary roundtrips, tag/AAD
+tampering, public-only verification, consumed keys, signature/context
+tampering and the bounded orbit obstruction. Passing tests establishes
+functional conformance only.
