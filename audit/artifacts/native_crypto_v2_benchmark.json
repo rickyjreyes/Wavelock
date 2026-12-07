@@ -1,0 +1,510 @@
+{
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.12.16",
+  "median_ms_5_calls": {
+    "native256_1KiB": 27.32954,
+    "native384_1KiB": 33.453225,
+    "candidate_c384_1KiB": 34.164016,
+    "sha256_1KiB": 0.001052,
+    "shake256_384_1KiB": 0.002664,
+    "native_etm_seal_1KiB": 467.034769,
+    "native_siv_seal_1KiB": 491.088961,
+    "aes256_gcm_seal_1KiB": 0.003776,
+    "chacha20poly1305_seal_1KiB": 0.003495,
+    "x25519_exchange": 0.043424,
+    "p256_ecdh_exchange": 0.063684,
+    "rsa2048_keygen": 71.308128,
+    "rejected_causal_private_inverse_n8": 0.025547,
+    "rejected_causal_public_inverse_n8": 2.477243,
+    "mlkem768_keygen": 0.096653,
+    "mlkem768_encapsulate": 0.035292,
+    "mlkem768_decapsulate": 0.029984
+  },
+  "truncated_collision": {
+    "queries": 209,
+    "prefix": "1309",
+    "message_a": "00000075",
+    "message_b": "000000d0",
+    "digest_a": "13090616859c1067f48f39824920c4f1e8334ce155d717b2ff3d7d50c2220ca8",
+    "digest_b": "1309da1edd40027dee520c21bd7d7399b74b7d3ce4238123e3cf244934df4151",
+    "full_collision": false
+  },
+  "avalanche": {
+    "native256": {
+      "bits": 256,
+      "samples": 32,
+      "min": 110,
+      "max": 143,
+      "mean": 128.84375
+    },
+    "native384": {
+      "bits": 384,
+      "samples": 32,
+      "min": 168,
+      "max": 213,
+      "mean": 192.71875
+    },
+    "candidate_c384": {
+      "bits": 384,
+      "samples": 32,
+      "min": 174,
+      "max": 207,
+      "mean": 193.5
+    }
+  },
+  "import_inventory": [
+    {
+      "path": "audit/_wl.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "audit/a1_attractor_entropy.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "audit/a3_second_preimage.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "audit/a4_seedspace.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "audit/a5_serialization.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "audit/a6_determinism.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "audit/a7_distinguishability.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "audit/a9_parameters.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "audit/run_bounty_contract.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "pde_audit/baselines.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "scripts/native_crypto_v2_benchmark.py",
+      "imports": [
+        "cryptography.hazmat.primitives.asymmetric:x25519,ec,rsa",
+        "cryptography.hazmat.primitives.ciphers.aead:AESGCM,ChaCha20Poly1305",
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "scripts/run_benchmarks.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "tests/general/fp_determinism.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/general/test_golden_vectors.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/general/test_infinite_collapse.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_advanced.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_attack_nextgen.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_claude_legacy.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_claude_legacy_v2.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_claude_legacy_v3.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_claude_v4.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_claude_v4_again.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_exotic.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_extreme.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_hyper.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_hyper_v4.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_inn.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_jacob.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_post_quantum.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_scaled_collision.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_sha_collision.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/scientific/test_wavelock_tbja.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_blake3_strict.py",
+      "imports": [
+        "blake3"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_bounty_contract.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_ots_signer_conformance.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tests/test_signature_commitment_v2.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "tests"
+    },
+    {
+      "path": "tools/audit_multi_trust.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "tools/publish_trusted.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "tools/reissue_trust.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "research_or_tooling"
+    },
+    {
+      "path": "wavelock/chain/Block.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/WaveLock.py",
+      "imports": [
+        "hashlib",
+        "hmac"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/Wavelock_numpy.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/artifacts.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/chain_utils.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/consensus_commitment.py",
+      "imports": [
+        "hashlib",
+        "hmac"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/hash_families.py",
+      "imports": [
+        "blake3",
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/kernel_decl.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/ledger_merkle.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/legacy_cli.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/migrate.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/ots_blocks.py",
+      "imports": [
+        "hashlib",
+        "hmac"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/pov.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/chain/xof_init.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/crypto/wavelock_encrypt.py",
+      "imports": [
+        "cryptography.exceptions:InvalidTag",
+        "cryptography.hazmat.primitives.asymmetric:x25519",
+        "cryptography.hazmat.primitives.ciphers.aead:ChaCha20Poly1305",
+        "cryptography.hazmat.primitives.kdf.hkdf:HKDF",
+        "cryptography.hazmat.primitives:hashes,serialization"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/crypto/wavelock_ots.py",
+      "imports": [
+        "hashlib",
+        "hmac"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/native_crypto/ots.py",
+      "imports": [
+        "hmac:compare_digest"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/native_crypto/symmetric.py",
+      "imports": [
+        "hmac:compare_digest"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/native_crypto_v1/mlkem_control.py",
+      "imports": [
+        "cryptography.hazmat.primitives.asymmetric.mlkem:MLKEM768PrivateKey,MLKEM768PublicKey"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/native_crypto_v2/merkle.py",
+      "imports": [
+        "hmac:compare_digest"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/native_crypto_v2/siv.py",
+      "imports": [
+        "hmac:compare_digest"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/network/server.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/rca_reference/kernel.py",
+      "imports": [
+        "hashlib",
+        "hmac"
+      ],
+      "scope": "package"
+    },
+    {
+      "path": "wavelock/rca_reference/memory.py",
+      "imports": [
+        "hashlib"
+      ],
+      "scope": "package"
+    }
+  ],
+  "scope": "Timing samples and bounded diagnostics only. No security conclusion."
+}
