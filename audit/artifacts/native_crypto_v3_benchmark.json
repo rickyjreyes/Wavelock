@@ -1,0 +1,30 @@
+{
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.12.16",
+  "batch_jobs": 32,
+  "serial_seconds": 0.6418846049999729,
+  "batch_seconds": 0.10177900200000067,
+  "speedup": 6.306650609523255,
+  "signature_wire_bytes_height_1": {
+    "v2": 24642,
+    "v3": 4328,
+    "reduction_percent": 82.43649054459866
+  },
+  "conjugacy_attacks": [
+    {
+      "side": 2,
+      "honest_ms": 0.10738899999296336,
+      "public_recovery_ms": 0.5053179999663371
+    },
+    {
+      "side": 3,
+      "honest_ms": 0.23902399999542467,
+      "public_recovery_ms": 1.8075829999588677
+    },
+    {
+      "side": 4,
+      "honest_ms": 0.4894739999485864,
+      "public_recovery_ms": 5.682141000022511
+    }
+  ],
+  "scope": "Timing and sizes only; no security claim."
+}
