@@ -175,3 +175,17 @@ key specifies a representation size. The random-key experiment samples it
 uniformly and independently; a password or low-entropy source does not
 instantiate that experiment. With independent uniform 192-bit v0 nonces the
 union bound on any repeat among q encryptions is q(q−1)/2^193.
+
+At the verified v4 tag `verified-native-v4-a635fb5`, an independent bounded
+check evaluated the first 32 XOF bytes of each unsigned big-endian two-byte
+encoding of integers 0 through 255. The D batch path used domain `v4-d-xof`
+and one message field. All 256 outputs differed. Over the 128 adjacent pairs
+(0,1), (2,3), …, (254,255), output Hamming distance ranged from 109 to 148
+bits with mean 127.9140625. This measures one chosen input difference on a
+small public set. It places no useful bound on rare differentials or on
+preimage, state-recovery, or collision complexity.
+
+CI runs the pinned TrojanAudit theorem and predicate checks over the
+imported WaveLock modules and retains the candidate log. The existing
+transitive axiom check runs separately. Neither procedure verifies that
+every theorem represents its English claim or the executable protocol.
