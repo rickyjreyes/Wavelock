@@ -1,0 +1,25 @@
+name: Preserve verified v4 checkpoint
+on:
+  push:
+    branches: [maintenance/checkpoint-native-v4-a635fb5]
+    paths: [.github/workflows/checkpoint-a635fb5.yml]
+permissions: {}
+jobs:
+  tag:
+    if: github.repository == 'rickyjreyes/Wavelock'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create fixed tag without moving any existing reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          repo=repos/rickyjreyes/Wavelock/git
+          target=a635fb54a8fe27933ab68cbe06424ccbb0ff8c41
+          name=verified-native-v4-a635fb5
+          if ! gh api "$repo/ref/tags/$name" >/dev/null 2>&1; then
+            gh api --method POST "$repo/refs" -f "ref=refs/tags/$name" -f "sha=$target"
+          fi
+          test "$(gh api "$repo/ref/tags/$name" --jq .object.sha)" = "$target"
