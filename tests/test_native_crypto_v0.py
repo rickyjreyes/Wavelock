@@ -106,3 +106,18 @@ def test_naive_orbit_kem_obstruction(a, b):
     result = orbit_negative_control(a, b)
     assert result["agrees"]
     assert result["search_rounds"] <= a
+
+
+@pytest.mark.parametrize("changes", [
+    {"version": bytearray(symmetric.VERSION)}, {"nonce": bytes(23)},
+    {"tag": bytes(31)}, {"ciphertext": bytes(4097)},
+])
+def test_signed_envelope_validates_before_transcript(monkeypatch, changes):
+    from wavelock.native_crypto import integration
+
+    envelope = symmetric.Envelope(symmetric.VERSION, bytes(24), b"", bytes(32))
+    signed = integration.SignedEnvelope(replace(envelope, **changes), b"")
+    monkeypatch.setattr(integration, "_transcript",
+                        lambda *args: pytest.fail("processed an invalid envelope"))
+    with pytest.raises(ValueError):
+        open_signed_envelope(bytes(32), b"", signed)

@@ -13,12 +13,12 @@ WaveLockProofs.RCADriftMetrics: 28 theorems, 7 definitions, 0 types, 0 derived i
 WaveLockProofs.RCACounterexamples: 29 theorems, 6 definitions, 0 types, 0 derived instances, 10 auxiliary (45 constants, all axiom-checked)
 WaveLockProofs.RCAConformance: 25 theorems, 25 definitions, 0 types, 0 derived instances, 0 auxiliary (50 constants, all axiom-checked)
 WaveLockProofs.ByteExactRefinement: 43 theorems, 32 definitions, 0 types, 0 derived instances, 85 auxiliary (160 constants, all axiom-checked)
-WaveLockProofs.ReachableBinding: 42 theorems, 14 definitions, 2 types, 0 derived instances, 45 auxiliary (103 constants, all axiom-checked)
+WaveLockProofs.ReachableBinding: 43 theorems, 14 definitions, 2 types, 0 derived instances, 45 auxiliary (104 constants, all axiom-checked)
 WaveLockProofs.OTSHybridReduction: 13 theorems, 33 definitions, 2 types, 0 derived instances, 40 auxiliary (88 constants, all axiom-checked)
 WaveLockProofs.AsymptoticSecurity: 15 theorems, 16 definitions, 2 types, 0 derived instances, 29 auxiliary (62 constants, all axiom-checked)
 WaveLockProofs.OTSReductionCost: 55 theorems, 41 definitions, 4 types, 0 derived instances, 149 auxiliary (249 constants, all axiom-checked)
 WaveLockProofs.OTSSliceCorrespondence: 7 theorems, 14 definitions, 1 types, 0 derived instances, 50 auxiliary (72 constants, all axiom-checked)
-total: 577 theorems, 676 definitions, 54 types, 50 derived instances, 2137 auxiliary
+total: 578 theorems, 676 definitions, 54 types, 50 derived instances, 2137 auxiliary
 root [CC-Core-v1-B: byte-exact digest refines the algebraic model] WaveLockProofs.ByteExact.ccHash_refines: [propext,
  Classical.choice,
  Quot.sound]

@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 
 from .core import _expand
-from .symmetric import Envelope, seal, open_sealed
+from .symmetric import Envelope, seal, open_sealed, _validate_envelope
 from .ots import NativeSigningKey, verify
 
 
@@ -26,8 +26,9 @@ def create_signed_envelope(key: bytes, signing_key: NativeSigningKey,
 
 def open_signed_envelope(key: bytes, trusted_public_key: bytes,
                          signed: SignedEnvelope, aad: bytes = b"") -> bytes:
-    if type(signed) is not SignedEnvelope or type(signed.envelope) is not Envelope:
+    if type(signed) is not SignedEnvelope:
         raise ValueError("invalid signed envelope")
+    _validate_envelope(signed.envelope, aad)
     if not verify(trusted_public_key, _transcript(signed.envelope, aad), signed.signature):
         raise ValueError("signature rejected")
     return open_sealed(key, signed.envelope, aad)

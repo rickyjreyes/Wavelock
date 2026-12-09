@@ -104,3 +104,42 @@ domain framing, length limits, nonce freshness, boundary roundtrips, tag/AAD
 tampering, public-only verification, consumed keys, signature/context
 tampering and the bounded orbit obstruction. Passing tests establishes
 functional conformance only.
+
+### Fixed framing and input validation audit (December 9, 2026)
+
+For #51, fix the bytes before and after one field of length L, including all
+length prefixes. Candidate B has at most (2^31−1)^512 field states at the
+common final clock. There are 256^L choices of field contents. For L ≥ 1984
+the latter exceeds the former. Distinct contents give distinct framed messages
+by list cancellation. The Lean statement `Reachable.fixed_context_merger`
+compares both fields and the clock and requires admissible total length.
+For #59 this applies inside the v0 hash domain even with its 8192-byte field
+cap. Domain separation addresses ambiguity between uses. It cannot restore
+injectivity within a domain. This argument supplies neither witnesses nor a
+bound on the work required to find them.
+
+For #60 and #63 the signed-envelope reader checks the version type and value,
+nonce, payload, AAD and tag lengths before processing its OTS transcript.
+This is structural validation. Public-key trust, authenticity and resistance
+to timing leakage are separate obligations.
+
+At research head a635fb5, the lean4-trojan-horse integrity linter at 827819b
+scanned 42 Lean files. Its 61 unmentioned-premise flags require semantic
+review. Both other hits (sorryAx and native_decide) occur in deliberate
+negative controls. The scanner does not establish Python correspondence.
+
+| Issue | Remaining security obligation |
+|---|---|
+| #51 | Establish computational binding for the reachable domain, including the digest projection. |
+| #52 | Instantiate reduction premises for a growing parameter family with explicit quantum-oracle access. |
+| #59 | Establish native collision, preimage and keyed pseudorandomness bounds. KDF inputs require high-entropy keys. |
+| #60 | Establish confidentiality and ciphertext integrity under the specified nonce policy. |
+| #61 | Supply a trapdoor with a correctness argument and a defensible average-case assumption for a CCA-secure KEM. |
+| #62 | Prove public-verifier unforgeability including digest, opening chains, Merkle authentication and key use. |
+| #63 | Compose the KEM, authentication, trust establishment, key lifecycle and replay policy. |
+
+SHA-256 and SHAKE256 are the hash and XOF comparators, HKDF is the derivation
+comparator, and ChaCha20-Poly1305 is the AEAD comparator. ML-KEM is the
+key-establishment comparator. ML-DSA and SLH-DSA are the public-signature
+comparators. The deployed experimental encryption wrapper uses X25519, HKDF
+and ChaCha20-Poly1305. Its classical key agreement provides no PQ fallback.
