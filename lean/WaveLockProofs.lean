@@ -31,3 +31,4 @@ import WaveLockProofs.OTSHybridReduction
 import WaveLockProofs.AsymptoticSecurity
 import WaveLockProofs.OTSReductionCost
 import WaveLockProofs.OTSSliceCorrespondence
+import WaveLockProofs.NativeV4Scope

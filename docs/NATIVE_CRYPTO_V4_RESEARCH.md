@@ -2,8 +2,8 @@
 
 **Research only; no production, secret, fund, or post-quantum security claim.**
 Parent: v3 commit `0bfeffda9b3037639c0e539d6a3b4eb120b1d10e`.
-All eight P0 issues remain open. No deployed implementation or Lean
-theorem is changed.
+All eight P0 issues remain open. No deployed implementation or existing Lean theorem is changed. New
+scoped Lean conclusions are isolated in NativeV4Scope.
 
 ## #61: fifth asymmetric candidate rejected
 
@@ -50,7 +50,10 @@ be included in the equality condition. This is not an injectivity theorem
 for the projected digest, arbitrary distinct prefixes, or variable
 lengths. It does not repair Candidate B or C, solve the pigeonhole
 obstruction, or assert an attack cost. The derivation is mathematical
-and tested, not kernel-checked.
+and tested; the new Lean module checks frozen-field rate-cell binding,
+round inversion, and arbitrary fixed-clock round-sequence injectivity.
+The Python drive functions and byte framing have not been refined into
+this module.
 
 ## #59/#60: Candidate D standalone XOF, KDF and SIV
 
@@ -115,14 +118,53 @@ No conventional cryptographic hash is introduced.
 v4 has no native KEM, remote trust establishment, authenticated v4
 rotation API, rollback-protection mechanism or distributed single-use
 guarantee. v3 historical behavior and signatures remain unchanged.
-#41 legacy revealed-value consumption, #52 executable refinement and
-quantum reductions remain pending. No new Lean build receipt is claimed.
+
+### Legacy OTS revealed-value consumption (#41)
+
+A second set of experiments creates public-verifier-valid custom tables
+over identical 32-byte opening values with different parameter tags,
+fingerprints, key IDs and commitment roots. The existing reference
+OTSReplayLedger accepts both signatures even when revealed openings
+overlap. The separate ValueLedger v6 stores decoded, already-public
+opening bytes (not unexposed seed values), as unique BLOB keys in an
+intact local SQLite store. Identity and opening insertion occur in
+one transaction. Conflicts roll back the whole transaction. Strict
+32-byte openings and no duplicate values within a signature are
+required; this changes the acceptance profile and is not migrated
+into production or consensus. Tests cover custom recommitment,
+restart, invalid signatures, conflict rollback and simultaneous claims.
+No historical ledger migration, trusted rollback anchor, or full
+Python-to-Lean refinement is established.
+
+### Lean scope and reduction evidence (#41/#51/#52/#61/#62)
+
+NativeV4Scope.lean uses Lean 4.23.0 with no new assumptions beyond
+standard arithmetic and explicitly stated algebra. It proves exact
+modular cancellation for p=2147483647, D-round inverse, arbitrary
+fixed-clock round-sequence injectivity, packed rate-block binding,
+the commuting surrogate identity, rejection of reused disclosed
+values in an abstract atomic transition, and the WOTS checksum
+antichain property. The latter means if every digest digit and
+checksum digit can only be increased, and both checksums satisfy
+sum(digits)+base4(checksum)=384, then the digest digits are identical.
+The Python test checks this relation on actual compact digests.
+This does not establish native digest collision resistance or chain
+preimage resistance and is not an EUF-CMA reduction.
+
+Standalone kernel compilation and strict declaration audit passed
+for 67 constants. All dependencies are among propext and Quot.sound
+(or none). The new module is imported into the project with a
+separate strict audit in CI; the historical receipt is unchanged.
+Full project verification is tracked separately.
+
 
 ## Reproduction
 
-    python -m pytest tests/test_native_crypto_v4.py -q
+    python -m pytest tests/test_native_crypto_v4*.py -q
     python -m pytest tests/ -m "not slow" -q
 
 The tests include actual v3 replay, v4 rejection, v4 local replay
 rejection, exact spectral attack, full-state block recovery, scalar
 XOF/KDF parity, key separation, and SIV functional checks.
+
+Local receipts: full fast suite on initial v4 (672 passed, 10 skipped; 6 subtests passed), complete seven-test v4 file (7 passed), additional value-ledger/checksum file (3 passed). These runs overlap and are not summed.

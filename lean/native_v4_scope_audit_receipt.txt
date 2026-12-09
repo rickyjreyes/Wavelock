@@ -1,0 +1,6 @@
+WaveLockProofs.NativeV4.dRoundInverse: [propext, Quot.sound]
+WaveLockProofs.NativeV4.packedBlockBinding: [propext, Quot.sound]
+WaveLockProofs.NativeV4.commutingSurrogate: []
+WaveLockProofs.NativeV4.noSecondConsumption: [propext, Quot.sound]
+WaveLockProofs.NativeV4.wotsChecksumAntichain: [propext, Quot.sound]
+Native v4 strict audit passed: 67 constants
