@@ -143,3 +143,35 @@ comparator, and ChaCha20-Poly1305 is the AEAD comparator. ML-KEM is the
 key-establishment comparator. ML-DSA and SLH-DSA are the public-signature
 comparators. The deployed experimental encryption wrapper uses X25519, HKDF
 and ChaCha20-Poly1305. Its classical key agreement provides no PQ fallback.
+
+The v0 squeeze packer formerly branched in Python on each output bit, which
+can be secret-derived during keyed expansion. The packer now performs the
+same shift and OR for each bit. Partial-byte and round-boundary vectors check
+agreement with the scalar implementation. Python, NumPy, allocation, field
+arithmetic, and the complete signing path have no constant-time guarantee.
+No timing leakage magnitude has been established.
+
+The #52 audit also inspected three flagged declarations directly.
+`ReductionOverhead.poly` uses its flagged bounds via projection and method
+notation. `forgery_event_cover` uses both parts of its forgery hypothesis in
+the case split. `negligible_of_bound` uses the negligible advantages in its
+sum bound. These statements transfer assumptions; their proofs do not
+supply negligible advantages for a concrete WaveLock parameter family.
+
+Run `python -m scripts.native_comparator_benchmark` for the 32-byte
+single-message comparison. Benchmark-only dependencies and sample counts
+are recorded in `audit/artifacts/native_crypto_v0_comparators.json`.
+Key generation is outside signing timings. Each native OTS sample uses
+a fresh key. All timings include Python call overhead, and the optimized
+backends differ. The absence of a native KEM is recorded as null.
+
+For the 256-bit v0 digest, ideal random-function query benchmarks at constant
+success probability are of order 2^128 classical and 2^(256/3) coherent
+quantum queries for a collision, and 2^256 classical and 2^128 coherent
+quantum queries for a random target preimage over a sufficiently large input
+domain. These reference exponents exclude memory, gate and oracle
+implementation costs. They are not lower bounds for Candidate B. A 32-byte
+key specifies a representation size. The random-key experiment samples it
+uniformly and independently; a password or low-entropy source does not
+instantiate that experiment. With independent uniform 192-bit v0 nonces the
+union bound on any repeat among q encryptions is q(q−1)/2^193.

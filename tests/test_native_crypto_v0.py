@@ -121,3 +121,12 @@ def test_signed_envelope_validates_before_transcript(monkeypatch, changes):
                         lambda *args: pytest.fail("processed an invalid envelope"))
     with pytest.raises(ValueError):
         open_signed_envelope(bytes(32), b"", signed)
+
+
+@pytest.mark.parametrize("bits", [0, 1, 7, 8, 9, 63, 64, 65])
+def test_squeeze_preserves_partial_byte_order(bits):
+    from wavelock.curvature_capacity_v1 import optimized
+
+    message = b"partial squeeze"
+    state, clock = reference.absorb(message)
+    assert optimized.squeeze(*optimized.absorb(message), bits) == reference.squeeze(state, clock, bits)

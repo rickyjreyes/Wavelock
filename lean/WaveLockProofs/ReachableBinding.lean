@@ -404,13 +404,13 @@ theorem absorbed_merger_exists (L : Nat) (hL : 1984 ≤ L) (hadm : 8 * L < 2 ^ 6
 /-- Fix every byte outside one L-byte field. Counting still forces an absorbed
 state merger when the variable field alone exceeds state capacity. The enclosing
 length bound keeps every framed input in the normative message domain. -/
-theorem fixed_context_merger (prefix suffix : List Byte) (L : Nat) (hL : 1984 ≤ L)
-    (hadm : 8 * (prefix.length + L + suffix.length) < 2 ^ 64) :
+theorem fixed_context_merger (beforeBytes afterBytes : List Byte) (L : Nat) (hL : 1984 ≤ L)
+    (hadm : 8 * (beforeBytes.length + L + afterBytes.length) < 2 ^ 64) :
     ∃ x y : Fin L → Byte, x ≠ y ∧
-      let m := prefix ++ List.ofFn x ++ suffix
-      let n := prefix ++ List.ofFn y ++ suffix
+      let m := beforeBytes ++ List.ofFn x ++ afterBytes
+      let n := beforeBytes ++ List.ofFn y ++ afterBytes
       admissible m ∧ admissible n ∧ pre m (nb m) = pre n (nb n) := by
-  let msg := fun x : Fin L → Byte => prefix ++ List.ofFn x ++ suffix
+  let msg := fun x : Fin L → Byte => beforeBytes ++ List.ofFn x ++ afterBytes
   obtain ⟨x, y, hxy, he⟩ := Fintype.exists_ne_map_eq_of_card_lt
     (fun x => (pre (msg x) (nb (msg x))).1) (card_state_lt_messages L hL)
   have valid (z : Fin L → Byte) : admissible (msg z) := by

@@ -154,8 +154,7 @@ def squeeze(psi, C, ri, output_bits: int = spec.OUTPUT_BITS) -> bytes:
     bits = bits[:output_bits]
     out = bytearray((output_bits + 7) // 8)
     for i, bit in enumerate(bits):
-        if bit:
-            out[i >> 3] |= 1 << (7 - (i & 7))
+        out[i >> 3] |= bit << (7 - (i & 7))
     return bytes(out)
 
 
