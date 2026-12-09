@@ -57,6 +57,14 @@ jobs:
           cd lean
           lake build WaveLockProofs.OTSSecurityReduction
           lake env lean scripts/OTSSecurityReductionAudit.lean
+      - name: Strict native v4 scope audit
+        shell: bash
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean
+          lake build WaveLockProofs.NativeV4Scope
+          lake env lean scripts/NativeV4ScopeAudit.lean | tee "$RUNNER_TEMP/native-v4-scope-audit.txt"
+          diff -u native_v4_scope_audit_receipt.txt "$RUNNER_TEMP/native-v4-scope-audit.txt"
       - name: Audit negative control (sorryAx and native_decide must be flagged)
         shell: bash
         run: |
