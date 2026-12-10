@@ -1,0 +1,77 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "versions": {
+    "numpy": "2.3.5",
+    "cryptography": "50.0.0",
+    "slh-dsa": "0.2.5"
+  },
+  "message_bytes": 32,
+  "native_kem": null,
+  "results": {
+    "v0 hash": {
+      "samples": 3,
+      "median_ns": 16178119
+    },
+    "SHA-256": {
+      "samples": 101,
+      "median_ns": 311
+    },
+    "v0 XOF": {
+      "samples": 3,
+      "median_ns": 14292128
+    },
+    "SHAKE256": {
+      "samples": 101,
+      "median_ns": 611
+    },
+    "v0 KDF": {
+      "samples": 3,
+      "median_ns": 14497308
+    },
+    "HKDF-SHA256": {
+      "samples": 101,
+      "median_ns": 2694
+    },
+    "v0 seal": {
+      "samples": 3,
+      "median_ns": 59595489
+    },
+    "ChaCha20-Poly1305 seal": {
+      "samples": 101,
+      "median_ns": 1272
+    },
+    "v0 OTS sign": {
+      "samples": 3,
+      "median_ns": 263861690
+    },
+    "v0 OTS verify": {
+      "samples": 3,
+      "median_ns": 4058286705
+    },
+    "ML-DSA-44 sign": {
+      "samples": 3,
+      "median_ns": 800130
+    },
+    "ML-DSA-44 verify": {
+      "samples": 3,
+      "median_ns": 111018
+    },
+    "SLH-DSA-SHA2-128f sign": {
+      "samples": 3,
+      "median_ns": 72842255
+    },
+    "SLH-DSA-SHA2-128f verify": {
+      "samples": 3,
+      "median_ns": 4489019
+    },
+    "ML-KEM-768 encapsulate": {
+      "samples": 3,
+      "median_ns": 19840
+    },
+    "ML-KEM-768 decapsulate": {
+      "samples": 3,
+      "median_ns": 30486
+    }
+  }
+}

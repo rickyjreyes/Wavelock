@@ -77,3 +77,27 @@ jobs:
           cd lean
           lake env lean scripts/RCAModelCheck.lean > "$RUNNER_TEMP/rca-model-check.txt" 2>&1
           diff -u rca_model_check_receipt.txt "$RUNNER_TEMP/rca-model-check.txt"
+      - name: Check out pinned semantic inspector
+        uses: actions/checkout@v4
+        with:
+          repository: rickyjreyes/lean4-trojan-horse
+          ref: 827819b9b392cc46171063703165e70b2a8fb250
+          path: .semantic-inspector
+          persist-credentials: false
+      - name: Inspect project theorem statements and predicate definitions
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd .semantic-inspector/lean
+          lean -o "$RUNNER_TEMP/TrojanAudit.olean" TrojanAudit.lean
+          cd "$GITHUB_WORKSPACE/lean"
+          LEAN_PATH="$RUNNER_TEMP" lake env lean scripts/SemanticInventory.lean > "$RUNNER_TEMP/semantic-inventory.log"
+          grep inventory_complete "$RUNNER_TEMP/semantic-inventory.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wavelock-semantic-inventory
+          path: ${{ runner.temp }}/semantic-inventory.log
+          if-no-files-found: warn

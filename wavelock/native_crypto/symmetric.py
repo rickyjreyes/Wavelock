@@ -53,13 +53,17 @@ def seal(key: bytes, plaintext: bytes, aad: bytes = b"") -> Envelope:
     return Envelope(VERSION, nonce, ciphertext, _tag(mac_key, nonce, ciphertext, aad))
 
 
-def open_sealed(key: bytes, envelope: Envelope, aad: bytes = b"") -> bytes:
-    if type(envelope) is not Envelope or envelope.version != VERSION:
+def _validate_envelope(envelope: Envelope, aad: bytes) -> None:
+    if type(envelope) is not Envelope or type(envelope.version) is not bytes or envelope.version != VERSION:
         raise ValueError("invalid native envelope version")
     _nonce(envelope.nonce)
     _inputs(envelope.ciphertext, aad)
     if not isinstance(envelope.tag, bytes) or len(envelope.tag) != TAG_BYTES:
         raise ValueError("invalid tag")
+
+
+def open_sealed(key: bytes, envelope: Envelope, aad: bytes = b"") -> bytes:
+    _validate_envelope(envelope, aad)
     enc_key, mac_key = _keys(key)
     expected = _tag(mac_key, envelope.nonce, envelope.ciphertext, aad)
     if not compare_digest(expected, envelope.tag):

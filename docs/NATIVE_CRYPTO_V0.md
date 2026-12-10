@@ -104,3 +104,88 @@ domain framing, length limits, nonce freshness, boundary roundtrips, tag/AAD
 tampering, public-only verification, consumed keys, signature/context
 tampering and the bounded orbit obstruction. Passing tests establishes
 functional conformance only.
+
+### Fixed framing and input validation audit (December 9, 2026)
+
+For #51, fix the bytes before and after one field of length L, including all
+length prefixes. Candidate B has at most (2^31−1)^512 field states at the
+common final clock. There are 256^L choices of field contents. For L ≥ 1984
+the latter exceeds the former. Distinct contents give distinct framed messages
+by list cancellation. The Lean statement `Reachable.fixed_context_merger`
+compares both fields and the clock and requires admissible total length.
+For #59 this applies inside the v0 hash domain even with its 8192-byte field
+cap. Domain separation addresses ambiguity between uses. It cannot restore
+injectivity within a domain. This argument supplies neither witnesses nor a
+bound on the work required to find them.
+
+For #60 and #63 the signed-envelope reader checks the version type and value,
+nonce, payload, AAD and tag lengths before processing its OTS transcript.
+This is structural validation. Public-key trust, authenticity and resistance
+to timing leakage are separate obligations.
+
+At research head a635fb5, the lean4-trojan-horse integrity linter at 827819b
+scanned 42 Lean files. Its 61 unmentioned-premise flags require semantic
+review. Both other hits (sorryAx and native_decide) occur in deliberate
+negative controls. The scanner does not establish Python correspondence.
+
+| Issue | Remaining security obligation |
+|---|---|
+| #51 | Establish computational binding for the reachable domain, including the digest projection. |
+| #52 | Instantiate reduction premises for a growing parameter family with explicit quantum-oracle access. |
+| #59 | Establish native collision, preimage and keyed pseudorandomness bounds. KDF inputs require high-entropy keys. |
+| #60 | Establish confidentiality and ciphertext integrity under the specified nonce policy. |
+| #61 | Supply a trapdoor with a correctness argument and a defensible average-case assumption for a CCA-secure KEM. |
+| #62 | Prove public-verifier unforgeability including digest, opening chains, Merkle authentication and key use. |
+| #63 | Compose the KEM, authentication, trust establishment, key lifecycle and replay policy. |
+
+SHA-256 and SHAKE256 are the hash and XOF comparators, HKDF is the derivation
+comparator, and ChaCha20-Poly1305 is the AEAD comparator. ML-KEM is the
+key-establishment comparator. ML-DSA and SLH-DSA are the public-signature
+comparators. The deployed experimental encryption wrapper uses X25519, HKDF
+and ChaCha20-Poly1305. Its classical key agreement provides no PQ fallback.
+
+The v0 squeeze packer formerly branched in Python on each output bit, which
+can be secret-derived during keyed expansion. The packer now performs the
+same shift and OR for each bit. Partial-byte and round-boundary vectors check
+agreement with the scalar implementation. Python, NumPy, allocation, field
+arithmetic, and the complete signing path have no constant-time guarantee.
+No timing leakage magnitude has been established.
+
+The #52 audit also inspected three flagged declarations directly.
+`ReductionOverhead.poly` uses its flagged bounds via projection and method
+notation. `forgery_event_cover` uses both parts of its forgery hypothesis in
+the case split. `negligible_of_bound` uses the negligible advantages in its
+sum bound. These statements transfer assumptions; their proofs do not
+supply negligible advantages for a concrete WaveLock parameter family.
+
+Run `python -m scripts.native_comparator_benchmark` for the 32-byte
+single-message comparison. Benchmark-only dependencies and sample counts
+are recorded in `audit/artifacts/native_crypto_v0_comparators.json`.
+Key generation is outside signing timings. Each native OTS sample uses
+a fresh key. All timings include Python call overhead, and the optimized
+backends differ. The absence of a native KEM is recorded as null.
+
+For the 256-bit v0 digest, ideal random-function query benchmarks at constant
+success probability are of order 2^128 classical and 2^(256/3) coherent
+quantum queries for a collision, and 2^256 classical and 2^128 coherent
+quantum queries for a random target preimage over a sufficiently large input
+domain. These reference exponents exclude memory, gate and oracle
+implementation costs. They are not lower bounds for Candidate B. A 32-byte
+key specifies a representation size. The random-key experiment samples it
+uniformly and independently; a password or low-entropy source does not
+instantiate that experiment. With independent uniform 192-bit v0 nonces the
+union bound on any repeat among q encryptions is q(q−1)/2^193.
+
+At the verified v4 tag `verified-native-v4-a635fb5`, an independent bounded
+check evaluated the first 32 XOF bytes of each unsigned big-endian two-byte
+encoding of integers 0 through 255. The D batch path used domain `v4-d-xof`
+and one message field. All 256 outputs differed. Over the 128 adjacent pairs
+(0,1), (2,3), …, (254,255), output Hamming distance ranged from 109 to 148
+bits with mean 127.9140625. This measures one chosen input difference on a
+small public set. It places no useful bound on rare differentials or on
+preimage, state-recovery, or collision complexity.
+
+CI runs the pinned TrojanAudit theorem and predicate checks over the
+imported WaveLock modules and retains the candidate log. The existing
+transitive axiom check runs separately. Neither procedure verifies that
+every theorem represents its English claim or the executable protocol.

@@ -87,9 +87,10 @@ general theorem has been proved.
   guarantees:
   - **Public verification never requires ψ★.** The public key is only
     commitments, hashes, a Merkle root, parameters, and metadata.
-  - **The verifier cannot forge**, because it only ever sees the
-    *message-selected* secret slices (one of two per digest bit). The
-    unrevealed halves stay secret.
+  - **One signature reveals one selected opening per digest bit.** The one-time
+    forgery bound depends on the digest and opening games in the
+    [security claim inventory](lean/SECURITY_CLAIM_INVENTORY.md). Concrete
+    classical and quantum hardness for the native primitives remains open.
   - **Strict, fail-closed verification.** The public key has an exact canonical
     field set; `verify_ots`/`load_public_key` recompute the Merkle root from
     `pk_commitments` and recompute a `public_key_fingerprint`, and signatures
