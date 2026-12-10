@@ -246,7 +246,7 @@ theorem upd_ne {α : Type} (f : ℕ → α) {i j : ℕ} (x : α) (h : j ≠ i) :
   simp [upd, h]
 
 /-- A process whose phase is replaced by a non-claiming phase no longer constrains anything. -/
-theorem inflight_set {S : Sys} (_h : Inv d S) {p : ℕ} {ph : Phase}
+theorem inflight_set {S : Sys} {p : ℕ} {ph : Phase}
     (hph : ∀ fid f dir msg a todo, ph ≠ .claiming fid f dir msg a todo) :
     ∀ x fid f dir msg a todo, upd S.procs p ph x = .claiming fid f dir msg a todo →
       S.procs x = .claiming fid f dir msg a todo ∧ x ≠ p := by
@@ -321,11 +321,11 @@ theorem inv_step (h : Inv d S) {e : Event} (he : Allowed d e) : Inv d (step true
           simp only [if_true]
           refine ⟨h.durable, h.claimsNodup, h.sigClaims, h.attNodup, ?_, ?_, h.claimsOld, h.sigsOld⟩
           · intro x fid' f' dir' msg' a' todo' hx
-            obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+            obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
             exact h.inflight x _ _ _ _ _ _ hx
           · intro x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
-            obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
-            obtain ⟨hy, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
+            obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+            obtain ⟨hy, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
             exact h.distinct x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
         | false =>
           simp only [Bool.false_eq_true, if_false]
@@ -396,11 +396,11 @@ theorem inv_step (h : Inv d S) {e : Event} (he : Allowed d e) : Inv d (step true
                    have := h.durable x hx
                    simp only [upd_self]; exact List.mem_append_left _ this)
               · intro x fid' f' dir' msg' a' todo' hx
-                obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+                obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
                 exact h.inflight x _ _ _ _ _ _ hx
               · intro x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
-                obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
-                obtain ⟨hy, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
+                obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+                obtain ⟨hy, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
                 exact h.distinct x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
     | _ => simp only [step, hp]; exact h
   | reveal p =>
@@ -424,7 +424,7 @@ theorem inv_step (h : Inv d S) {e : Event} (he : Allowed d e) : Inv d (step true
           simp only [List.map_cons, List.map_nil, List.mem_singleton] at hy
           subst hy; subst hxy; exact hnsig hx
         · intro x fid' f' dir' msg' a' todo' hx
-          obtain ⟨hx, hxp⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+          obtain ⟨hx, hxp⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
           obtain ⟨h1, h2, h3, h4⟩ := h.inflight x _ _ _ _ _ _ hx
           refine ⟨h1, h2, ?_, h4⟩
           intro hm
@@ -434,8 +434,8 @@ theorem inv_step (h : Inv d S) {e : Event} (he : Allowed d e) : Inv d (step true
           · simp only [List.map_cons, List.map_nil, List.mem_singleton] at hm
             exact h.distinct x p _ _ _ _ _ _ _ _ _ _ _ _ hxp hx hp hm
         · intro x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
-          obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
-          obtain ⟨hy, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
+          obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+          obtain ⟨hy, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
           exact h.distinct x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
         · intro s hs
           rcases List.mem_append.1 hs with hs | hs
@@ -448,22 +448,22 @@ theorem inv_step (h : Inv d S) {e : Event} (he : Allowed d e) : Inv d (step true
       simp only [step, hp]
       refine ⟨h.durable, h.claimsNodup, h.sigClaims, h.attNodup, ?_, ?_, h.claimsOld, h.sigsOld⟩
       · intro x _ _ _ _ _ _ hx
-        obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+        obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
         exact h.inflight x _ _ _ _ _ _ hx
       · intro x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
-        obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
-        obtain ⟨hy, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
+        obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+        obtain ⟨hy, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
         exact h.distinct x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
     | _ => simp only [step, hp]; exact h
   | crash p =>
     simp only [step]
     refine ⟨h.durable, h.claimsNodup, h.sigClaims, h.attNodup, ?_, ?_, h.claimsOld, h.sigsOld⟩
     · intro x _ _ _ _ _ _ hx
-      obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+      obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
       exact h.inflight x _ _ _ _ _ _ hx
     · intro x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
-      obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
-      obtain ⟨hy, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
+      obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+      obtain ⟨hy, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
       exact h.distinct x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
   | restart p =>
     cases hp : S.procs p with
@@ -471,11 +471,11 @@ theorem inv_step (h : Inv d S) {e : Event} (he : Allowed d e) : Inv d (step true
       simp only [step, hp]
       refine ⟨h.durable, h.claimsNodup, h.sigClaims, h.attNodup, ?_, ?_, h.claimsOld, h.sigsOld⟩
       · intro x _ _ _ _ _ _ hx
-        obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+        obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
         exact h.inflight x _ _ _ _ _ _ hx
       · intro x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
-        obtain ⟨hx, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
-        obtain ⟨hy, -⟩ := inflight_set h (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
+        obtain ⟨hx, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) x _ _ _ _ _ _ hx
+        obtain ⟨hy, -⟩ := inflight_set (by intro _ _ _ _ _ _ hc; cases hc) y _ _ _ _ _ _ hy
         exact h.distinct x y _ _ _ _ _ _ _ _ _ _ _ _ hxy hx hy
     | _ => simp only [step, hp]; exact h
   | powerLoss =>
